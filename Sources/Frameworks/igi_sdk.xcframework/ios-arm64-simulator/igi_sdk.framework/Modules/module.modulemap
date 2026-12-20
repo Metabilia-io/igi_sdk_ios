@@ -1,3 +1,4 @@
 framework module igi_sdk {
   header "igi_sdk-Swift.h"
+  requires objc
 }

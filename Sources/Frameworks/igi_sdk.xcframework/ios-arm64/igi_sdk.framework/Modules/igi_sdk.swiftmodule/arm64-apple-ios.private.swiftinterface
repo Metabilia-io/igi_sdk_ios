@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
-// swift-module-flags: -target arm64-apple-ios17.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name igi_sdk
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target arm64-apple-ios17.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name igi_sdk
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
 import AVKit
 import Combine
 import CoreLocation
@@ -66,6 +66,11 @@ public let IGIEventSDKIntialized: Swift.String
   @objc public static let IGIEventInterstitialAdViewed: Swift.String
   @objc public static let IGIEventInterstitialAdClosed: Swift.String
   @objc public static let IGIEventListAdViewed: Swift.String
+  @objc public static let IGIEventPaymentHoldPromptShown: Swift.String
+  @objc public static let IGIEventPaymentHoldPromptUpdateCard: Swift.String
+  @objc public static let IGIEventPaymentHoldPromptDismissed: Swift.String
+  @objc public static let IGIEventPaymentHoldCleared: Swift.String
+  @objc public static let IGIEventPaymentHoldVerificationFailed: Swift.String
   @objc override dynamic public init()
   @objc deinit
 }
@@ -114,6 +119,11 @@ public let IGIEventMiniTileRedeemPointsTapped: Swift.String
 public let IGIEventInterstitialAdViewed: Swift.String
 public let IGIEventInterstitialAdClosed: Swift.String
 public let IGIEventListAdViewed: Swift.String
+public let IGIEventPaymentHoldPromptShown: Swift.String
+public let IGIEventPaymentHoldPromptUpdateCard: Swift.String
+public let IGIEventPaymentHoldPromptDismissed: Swift.String
+public let IGIEventPaymentHoldCleared: Swift.String
+public let IGIEventPaymentHoldVerificationFailed: Swift.String
 @objc public protocol IGIAnalyticsListener {
   @objc func trackPurchase(transactionId: Swift.String, userId: Swift.String, itemId: Swift.String, itemName: Swift.String, itemCategory: Swift.String, price: Swift.Double, quantity: Swift.Int, total: Swift.Double, currencyCode: Swift.String)
   @objc func trackBid(transactionId: Swift.String, userId: Swift.String, itemId: Swift.String, itemName: Swift.String, itemCategory: Swift.String, price: Swift.Double, quantity: Swift.Int, total: Swift.Double, currencyCode: Swift.String, bidType: Swift.String)
@@ -139,7 +149,9 @@ public let IGIEventListAdViewed: Swift.String
 }
 @_hasMissingDesignatedInitializers final public class IGIImageCache : @unchecked Swift.Sendable {
   public static let shared: igi_sdk.IGIImageCache
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func image(for url: Foundation.URL) -> UIKit.UIImage?
+  #endif
   final public func store(_ image: UIKit.UIImage, for url: Foundation.URL)
   final public func removeAll()
   @objc deinit
@@ -149,7 +161,9 @@ public let IGIEventListAdViewed: Swift.String
   @_Concurrency.MainActor @preconcurrency public var contentMode: SwiftUICore.ContentMode
   @_Concurrency.MainActor @preconcurrency public var placeholder: SwiftUICore.Color
   @_Concurrency.MainActor @preconcurrency public var crossfadeDuration: Swift.Double
+  #if compiler(>=5.3) && $NonescapableTypes
   @_Concurrency.MainActor @preconcurrency public init(url: Foundation.URL?, contentMode: SwiftUICore.ContentMode = .fill, placeholder: SwiftUICore.Color = Color(UIColor.systemGray5), crossfadeDuration: Swift.Double = 0.3)
+  #endif
   @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
     get
   }
@@ -161,31 +175,57 @@ public let IGIEventListAdViewed: Swift.String
   @objc deinit
   @objc final public func handleDeeplinkURL(_ deeplink: Swift.String) -> Swift.Bool
 }
+@_spi(IGITesting) public enum IGIEmailValidation {
+  @_spi(IGITesting) public static func isValid(_ email: Swift.String) -> Swift.Bool
+}
 public enum IGIKeyChain {
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func passwordForService(_ service: Swift.String, account: Swift.String) -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func passwordDataForService(_ service: Swift.String, account: Swift.String) -> Foundation.Data?
+  #endif
   public static func setPassword(_ password: Swift.String, forService service: Swift.String, account: Swift.String) -> Swift.Bool
   public static func setPasswordData(_ data: Foundation.Data, forService service: Swift.String, account: Swift.String) -> Swift.Bool
   public static func deletePasswordForService(_ service: Swift.String, account: Swift.String) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
   public static var accessToken: Swift.String? {
     get
     set
   }
+  #endif
 }
 @objc @_inheritsConvenienceInitializers @objcMembers final public class IGIPushNotificationHandler : ObjectiveC.NSObject {
   @objc override dynamic public init()
   @objc deinit
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public static func shouldHandleRemoteMessage(_ userInfo: [Swift.AnyHashable : Any]?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func handleRemoteMessage(_ userInfo: [Swift.AnyHashable : Any]?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) public static func itemTarget(for userInfo: [Swift.AnyHashable : Any]?) -> (eventItemId: Foundation.NSNumber, itemType: Swift.String)?
+  #endif
 }
 public enum IGIUtils {
   public static func sdkVersion() -> Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func showAlert(title: Swift.String?, message: Swift.String?, owner: UIKit.UIViewController?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func activeWindowScene() -> UIKit.UIWindowScene?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func activeKeyWindow() -> UIKit.UIWindow?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func activeRootViewController() -> UIKit.UIViewController?
+  #endif
   public static func topMostViewController(from viewController: UIKit.UIViewController) -> UIKit.UIViewController
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func activeTopViewController() -> UIKit.UIViewController?
+  #endif
   public static func dismissPresentedSDK()
 }
 @objc @_inheritsConvenienceInitializers @objcMembers public class IGIAdvertisement : ObjectiveC.NSObject {
@@ -206,7 +246,9 @@ public enum IGIUtils {
   @objc public static func advertisementWithDictionary(_ dictionary: [Swift.String : Any]) -> igi_sdk.IGIAdvertisement
   @objc convenience public init(dictionary: [Swift.String : Any])
   @objc public func adTitle() -> Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
   public func adPhoto() -> igi_sdk.IGIPhoto?
+  #endif
   @objc deinit
 }
 @objc @objcMembers final public class IGICountry : ObjectiveC.NSObject {
@@ -227,8 +269,10 @@ public struct IGIPusherEvent {
   @objc final public var name: Swift.String {
     @objc get
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   @discardableResult
   final public func bind(eventName: Swift.String, eventCallback: @escaping (igi_sdk.IGIPusherEvent) -> Swift.Void) -> Swift.String?
+  #endif
   @objc final public func unbind(eventName: Swift.String, callbackId: Swift.String)
   @objc final public func unbindAll()
   @objc deinit
@@ -236,7 +280,9 @@ public struct IGIPusherEvent {
 public enum IGIFlashAuctionType : Swift.Int {
   case normal
   case dutch
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -247,7 +293,9 @@ public enum IGIAuctionType : Swift.Int {
   case sealedBid
   case volumeReserve
   case yankee
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -256,7 +304,9 @@ public enum IGIAuctionType : Swift.Int {
 public enum IGIDiscountType : Swift.Int {
   case percentage
   case fixedValue
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -297,6 +347,7 @@ public enum IGIDiscountType : Swift.Int {
   @objc public var isMysteryBox: Swift.Bool
   @objc public var isInstantMysteryBox: Swift.Bool
   @objc public var creditValue: Foundation.NSNumber?
+  @objc public var storeCreditEligible: Swift.Bool
   @objc public var digitalItemId: Swift.String
   @objc public var digitalItemTitle: Swift.String
   @objc public var digitalCurrentPrice: Swift.Double
@@ -396,7 +447,9 @@ public enum IGIDiscountType : Swift.Int {
   @objc public func isCurrent() -> Swift.Bool
   @objc public func isWon() -> Swift.Bool
   @objc public func compareByPrice(_ bid: igi_sdk.IGIBid) -> Foundation.ComparisonResult
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc override dynamic public func isEqual(_ object: Any?) -> Swift.Bool
+  #endif
   @objc deinit
 }
 @objc @_inheritsConvenienceInitializers @objcMembers public class IGIBidItem : igi_sdk.IGIItem {
@@ -568,9 +621,15 @@ public enum IGIDiscountType : Swift.Int {
   @objc public func ccProcessingFee() -> Swift.Double
   @objc public func marketplaceFee() -> Swift.Double
   @objc public func chargedAmount() -> Swift.Double
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public func shipmentAddressString() -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public func shipmentStatus() -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public func selectedSizeOptionTitle() -> Swift.String?
+  #endif
   @objc public func isAvailable() -> Swift.Bool
   @objc public func label() -> Swift.String
   @objc public func compareByCreatedAt(_ otherItem: igi_sdk.IGIRequestItem) -> Foundation.ComparisonResult
@@ -625,6 +684,7 @@ public let IGI_STAGING_PUSHER_APP_KEY: Swift.String
 public let IGI_PRODUCTION_PUSHER_APP_KEY: Swift.String
 public let kEndingSoonTime: Swift.Double
 public let kItemUpdated: Foundation.Notification.Name
+public let kIGIUserUpdated: Foundation.Notification.Name
 public enum IGIContext {
   nonisolated(unsafe) public static var currentUser: igi_sdk.IGIUser?
   nonisolated(unsafe) public static var sdkMode: Swift.String
@@ -635,7 +695,9 @@ public enum IGIContext {
   public static var currentUserId: Swift.String {
     get
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func isCurrentUser(_ user: igi_sdk.IGIUser?) -> Swift.Bool
+  #endif
   public static var host: Swift.String {
     get
   }
@@ -643,15 +705,31 @@ public enum IGIContext {
     get
   }
 }
+#if compiler(>=5.3) && $NonescapableTypes
 public func isEmpty(_ value: Any?) -> Swift.Bool
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
 public func valueForKeyPath(_ keyPath: Swift.String, in dictionary: [Swift.String : Any]) -> Any?
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
 public func stringValue(_ value: Any?) -> Swift.String
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
 public func boolValue(_ value: Any?) -> Swift.Bool
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
 public func doubleValue(_ value: Any?) -> Swift.Double
+#endif
 public func formatCurrency(_ value: Swift.Double) -> Swift.String
+#if compiler(>=5.3) && $NonescapableTypes
 public func intValue(_ value: Any?) -> Swift.Int
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
 public func dateFromTimeInterval(_ value: Any?) -> Foundation.Date?
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
 public func dictionaryFromJsonString(_ value: Any?) -> [Swift.String : Any]?
+#endif
 extension Foundation.Date {
   public func humanIntervalSinceNow() -> Swift.String
   public func humanIntervalSinceNowShort() -> Swift.String
@@ -704,6 +782,9 @@ extension igi_sdk.IGIPhoto {
   @objc public var favoriteSports: [Any]
   @objc public var favoriteTeams: [Any]
   @objc public var loyaltyPoints: [Swift.String : Any]?
+  @objc public var paymentHold: Swift.Bool
+  @objc public var paymentHoldReason: Swift.String?
+  public var paymentHoldCompanyId: Swift.Int?
   @objc override dynamic public init()
   @objc public static func userWithDictionary(_ dictionary: [Swift.String : Any]) -> igi_sdk.IGIUser
   @objc convenience public init(dictionary: [Swift.String : Any])
@@ -891,18 +972,47 @@ extension igi_sdk.IGIPhoto {
 }
 @objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class IGIPusherManager : ObjectiveC.NSObject {
   nonisolated(unsafe) public static let shared: igi_sdk.IGIPusherManager
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func subscribe(to channel: Swift.String) -> igi_sdk.IGIPusherChannel?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func unsubscribe(from channel: igi_sdk.IGIPusherChannel?)
+  #endif
   @objc deinit
 }
+@_spi(IGITesting) public struct IGIBackendCards : Swift.Equatable {
+  @_spi(IGITesting) public let cardIds: Swift.Set<Swift.String>
+  @_spi(IGITesting) public let defaultCardId: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) public init(cardIds: Swift.Set<Swift.String>, defaultCardId: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) public init?(response: Any?)
+  #endif
+  @_spi(IGITesting) public static func == (a: igi_sdk.IGIBackendCards, b: igi_sdk.IGIBackendCards) -> Swift.Bool
+}
+@_spi(IGITesting) public enum IGICardSheetCloseAction : Swift.Equatable {
+  @_spi(IGITesting) case none
+  @_spi(IGITesting) case addCard
+  @_spi(IGITesting) public static func == (a: igi_sdk.IGICardSheetCloseAction, b: igi_sdk.IGICardSheetCloseAction) -> Swift.Bool
+  @_spi(IGITesting) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(IGITesting) public var hashValue: Swift.Int {
+    @_spi(IGITesting) get
+  }
+}
+#if compiler(>=5.3) && $NonescapableTypes
+@_spi(IGITesting) public func igiCardSheetCloseAction(paymentMethodId: Swift.String, confirmed: Swift.Bool, backendCards: igi_sdk.IGIBackendCards?, userIsOnPaymentHold: Swift.Bool) -> igi_sdk.IGICardSheetCloseAction
+#endif
 @objc @_inheritsConvenienceInitializers @objcMembers public class IGIStripeCustomerSheet : ObjectiveC.NSObject {
   #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
   @objc nonisolated(nonsending) public func loadSelectedPaymentMethod() async throws -> Swift.String
   #endif
-  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  #if compiler(>=5.3) && $NonescapableTypes && $AsyncExecutionBehaviorAttributes
   @objc nonisolated(nonsending) public func getSelectedPaymentMethodId() async throws -> Swift.String?
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public func presentCustomerSheet(hostViewController: UIKit.UIViewController, completion: @escaping (Swift.String, Swift.String?, Foundation.NSError?) -> Swift.Void)
+  #endif
   @objc override dynamic public init()
   @objc deinit
 }
@@ -917,7 +1027,9 @@ extension igi_sdk.IGIPhoto {
       get
     }
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   @_Concurrency.MainActor @preconcurrency public init(initialMode: igi_sdk.IGIAuthView.InitialAuthMode = .login, onSuccess: (() -> Swift.Void)? = nil)
+  #endif
   @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
     get
   }
@@ -982,6 +1094,39 @@ public enum IGIItemsExploreListType {
   public typealias Body = @_opaqueReturnTypeOf("$s7igi_sdk11IGIMoreViewV4bodyQrvp", 0) __
 }
 
+public enum IGIPaymentHoldSource : Swift.String {
+  case bid
+  case maxBid
+  case buy
+  case raffle
+  case discount
+  case cart
+  case marketplace
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct IGIPaymentHoldPrompt : Swift.Identifiable {
+  public let id: Foundation.UUID
+  public let message: Swift.String
+  public let source: igi_sdk.IGIPaymentHoldSource
+  public init(message: Swift.String, source: igi_sdk.IGIPaymentHoldSource)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(error: any Swift.Error, source: igi_sdk.IGIPaymentHoldSource)
+  #endif
+  public typealias ID = Foundation.UUID
+}
+@_Concurrency.MainActor @preconcurrency public struct IGIPaymentHoldSheet : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public init(prompt: igi_sdk.IGIPaymentHoldPrompt, onClose: @escaping () -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s7igi_sdk19IGIPaymentHoldSheetV4bodyQrvp", 0) __
+}
 
 @_Concurrency.MainActor @preconcurrency public struct IGISettingsView : SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public init()
@@ -995,7 +1140,9 @@ public enum IGISVProgressHUDMaskType : Swift.Int {
   case clear
   case black
   case gradient
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -1036,8 +1183,12 @@ public enum IGISVProgressHUDMaskType : Swift.Int {
   public static func showSuccessWithStatus(_ status: Swift.String, maskType: igi_sdk.IGISVProgressHUDMaskType)
   @objc public static func showErrorWithStatus(_ status: Swift.String)
   public static func showErrorWithStatus(_ status: Swift.String, maskType: igi_sdk.IGISVProgressHUDMaskType)
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc public static func showImage(_ image: UIKit.UIImage?, status: Swift.String)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func showImage(_ image: UIKit.UIImage?, status: Swift.String, maskType: igi_sdk.IGISVProgressHUDMaskType)
+  #endif
   @objc public static func popActivity()
   @objc public static func dismiss()
   @objc public static func isVisible() -> Swift.Bool
@@ -1053,102 +1204,292 @@ public enum IGISVProgressHUDMaskType : Swift.Int {
 }
 
 
+public let IGIErrorCodeKey: Swift.String
+public let IGIErrorHTTPStatusKey: Swift.String
+public let IGIErrorCodePaymentHold: Swift.String
+public let IGIErrorGeneric: Swift.Int
+public let IGIErrorPaymentHold: Swift.Int
+extension Swift.Error {
+  public var igiIsPaymentHold: Swift.Bool {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var igiErrorCode: Swift.String? {
+    get
+  }
+  #endif
+}
+public let IGIPaymentHoldBannerMessage: Swift.String
+public let IGIPaymentHoldOtherTeamMessage: Swift.String
 public typealias IGIHTTPCompletionHandler = (_ responseObject: [Swift.String : Any]?, _ error: (any Swift.Error)?) -> Swift.Void
 public enum IGIHttpRequestFactory {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) public static func error(from responseObject: [Swift.String : Any]?, statusCode: Swift.Int? = nil) -> Foundation.NSError
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func getRequest(url: Swift.String, parameters: [Swift.String : Any]?, completionHandler: @escaping igi_sdk.IGIHTTPCompletionHandler) -> Foundation.URLSessionDataTask?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func postRequest(url: Swift.String, parameters: [Swift.String : Any], completionHandler: @escaping igi_sdk.IGIHTTPCompletionHandler) -> Foundation.URLSessionDataTask?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public static func deleteRequest(url: Swift.String, parameters: [Swift.String : Any], completionHandler: @escaping igi_sdk.IGIHTTPCompletionHandler) -> Foundation.URLSessionDataTask?
+  #endif
 }
 public typealias WebServicesManagerCallback = (_ raw: Swift.String?, _ parsed: Any?, _ error: (any Swift.Error)?) -> Swift.Void
 @objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objcMembers final public class WebServicesManager : ObjectiveC.NSObject {
   @objc nonisolated(unsafe) public static let shared: igi_sdk.WebServicesManager
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getCompanySettingsWithCallback(_ callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getLoyaltyConfigWithCallback(_ callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func redeemNftPointsWithAccessToken(_ accessToken: Swift.String, requestId: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func signUpWithFirstName(_ fName: Swift.String, lastName lName: Swift.String, password: Swift.String, email: Swift.String, birthday: Foundation.NSNumber?, referralCode: Swift.String?, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func loginWithEmail(_ email: Swift.String, password: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func loginWithFirebaseToken(_ token: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func loginWithTicketMasterAccountId(_ accountId: Swift.String, customerId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func deleteAccountWithAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func initializeWithFirstName(_ firstname: Swift.String?, lastName lastname: Swift.String?, email: Swift.String, dob: Foundation.Date?, phoneNumber: Swift.String?, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateDeviceToken(_ deviceToken: Swift.String, accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserProfileForAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getLeaderboardWithCallback(_ callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserCreditBalanceForAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserLoyaltyPointsForAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateUserProfileWithAccessToken(_ accessToken: Swift.String, photoURL photoUrl: Swift.String?, firsname firstname: Swift.String?, lastname: Swift.String?, dob: Foundation.Date?, phoneNumber: Swift.String?, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateUserShippingAddressWithAccessToken(_ accessToken: Swift.String, address: igi_sdk.IGIAddress, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getStripeSellerStatus(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func stripeSellerOnboarding(_ accessToken: Swift.String, firstName: Swift.String, lastName: Swift.String, streetAddress: Swift.String, city: Swift.String, state: Swift.String, postalCode: Swift.String, country: Swift.String, dateOfBirth: Swift.String, phoneNumber: Swift.String, ssn: Swift.String, routingNumber: Swift.String, accountNumber: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllEventsWithCallback(_ callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllEventsWithOnSite(_ onSite: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getEventFiltersForEventId(_ eventId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getItemsForEventId(_ eventId: Swift.String, accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getItemsForEventId(_ eventId: Swift.String, accessToken: Swift.String, itemType typeId: Swift.String?, auctionType: Swift.String?, category: Swift.String?, player: Swift.String?, team: Swift.String?, sorting: Swift.String?, onSite: Swift.String?, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func globalSearchItems(searchText: Swift.String, seeMore: Swift.Bool, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getPartnerItemsForOrigin(_ origin: Swift.String?, itemType typeId: Swift.String?, auctionType: Swift.String?, sorting: Swift.String?, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getItemForId(_ itemId: Foundation.NSNumber, itemType typeId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMysteryItemComponents(_ itemId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getPointsBasedItemsWithpageNumber(_ pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getLiveGiveawaysWithPageNumber(_ pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getWonGiveawaysWithPageNumber(_ pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func joinAuctionForAccessToken(_ accessToken: Swift.String, eventItemId itemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func leaveAuctionForAccessToken(_ accessToken: Swift.String, eventItemId itemId: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func bidOnItemForAccessToken(_ accessToken: Swift.String, bidAmount: Swift.String, eventItemId itemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getBidsForAccessToken(_ accessToken: Swift.String, eventItemId itemId: Foundation.NSNumber, limit: Swift.String?, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func reservePriceBidOnItemForAccessToken(_ accessToken: Swift.String, eventItemId itemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func buyNowBidItemForAccessToken(_ accessToken: Swift.String, eventItemId itemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func maxBidForAccessToken(_ accessToken: Swift.String, eventItemId itemId: Foundation.NSNumber, maxBidAmount: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func raffleOnItemForAccessToken(_ accessToken: Swift.String, quantity: Foundation.NSNumber, eventItemId itemId: Foundation.NSNumber, offerId: Foundation.NSNumber?, referralCode: Swift.String?, pickupFromVenue: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func buyItemForAccessToken(_ accessToken: Swift.String, itemID: Foundation.NSNumber, sizeOption: Swift.String?, pickupFromVenue: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func claimDiscountForAccessToken(_ accessToken: Swift.String, itemID: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func addToMyWishList(_ accessToken: Swift.String, event_item_id: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func deleteItemFromMyWishList(_ accessToken: Swift.String, event_item_id: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getCityAndState(_ postalCode: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyItemForAccessToken(_ accessToken: Swift.String, filter: Swift.String?, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllWishListItemForAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllMyItemsForAccessToken(_ accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyWishListItemsForAccessToken(_ accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyBidItemsForAccessToken(_ accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyRaffleItemsForAccessToken(_ accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyAuctionItemsForAccessToken(_ accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyBuyItemsForAccessToken(_ accessToken: Swift.String, pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllMyBidsForAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMySalesForAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func redeemRequestItemWithAccessToken(_ accessToken: Swift.String, requestItemID rItemID: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func requestPasswordResetForEmail(_ email: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func createStripeEphemeralKeyWithAccessToken(_ accessToken: Swift.String, apiVersion: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func createStripeSetupIntentWithAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func addStripeCardWithAccessToken(_ accessToken: Swift.String, stripeToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func setDefaultStripeCardWithAccessToken(_ accessToken: Swift.String, stripeToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func stripeEmbeddedSellerOnboardingURLWithAccessToken(_ accessToken: Swift.String, returnUrl: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func reclaimEventItemWithAccessToken(_ accessToken: Swift.String, eventItemId: Swift.String, stripeToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateWatchCountForAccessToken(_ accessToken: Swift.String, itemId eventItemId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func enableNotificationsAccessToken(_ accessToken: Swift.String, pushNotifications: Swift.Bool, emailNotifications: Swift.Bool, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMarketplaceItemsWithPageNumber(_ pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getDigitalCollectiblesWithPageNumber(_ pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getRecentTransactionsWithCallback(_ callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getTransactionHistoryWithItemId(_ itemId: Swift.String?, digitalItemId: Swift.String?, skuId: Swift.String?, limit: Swift.Int64, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func offerItemForTradeWithAccessToken(_ accessToken: Swift.String, eventItemdId eventItemId: Swift.String, itemType: Swift.String, skuId: Swift.String, offeredPrice: Swift.String, startAt: Foundation.Date?, closesAt: Foundation.Date, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyDigitalItemsWithAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func isOwnerOfDigitalAssetWithAccessToken(_ accessToken: Swift.String, skuId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getQuestItemsWithCallback(_ callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func claimUtilityWithAccessToken(_ accessToken: Swift.String, eventItemdId eventItemId: Swift.String, skuId: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAccountHistoryWithAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserOffersWithAccessToken(_ accessToken: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func reportIssueWithAccessToken(_ accessToken: Swift.String, source: Swift.String, sourceId: Foundation.NSNumber, issueType: Swift.String, description: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func shipMysteryBoxWithAccessToken(_ accessToken: Swift.String, requestId: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func revealMysteryBoxWithAccessToken(_ accessToken: Swift.String, requestId: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func buyBackMysteryBoxWithAccessToken(_ accessToken: Swift.String, requestId: Foundation.NSNumber, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAdsWithAccessToken(_ accessToken: Swift.String?, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAddressSuggestionsForText(_ text: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func verifyAuthenticity(_ code: Swift.String, callback: igi_sdk.WebServicesManagerCallback?)
+  #endif
   @objc deinit
 }
 public enum IGIPrivacyStatus : Swift.Int {
   case optOut
   case optIn
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.Int)
+  #endif
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
     get
@@ -1189,10 +1530,12 @@ public let IGI_KEY_TEXT_FONT: Swift.String
   }
   @objc final public var themeDictionary: [Swift.String : Any]
   @objc final public var ads: [igi_sdk.IGIAdvertisement]
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public var stripeCustomerSheet: igi_sdk.IGIStripeCustomerSheet? {
     @objc get
     @objc set
   }
+  #endif
   @objc final public var isWhiteLabel: Swift.Bool
   @objc final public var showMissions: Swift.Bool
   @objc final public var showLatestPurchases: Swift.Bool
@@ -1213,75 +1556,194 @@ public let IGI_KEY_TEXT_FONT: Swift.String
   @objc final public func isInitialzied() -> Swift.Bool
   @objc final public func canLogin() -> Swift.Bool
   @objc final public func setAnalyticsDelegate(_ delegate: any igi_sdk.IGIAnalyticsListener)
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func setDeviceToken(_ deviceToken: Swift.String?)
+  #endif
   @objc final public var currentUserId: Swift.String {
     @objc get
   }
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func signUp(firstName: Swift.String, lastName: Swift.String, password: Swift.String, email: Swift.String, birthday: Foundation.NSNumber?, referralCode: Swift.String?, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func login(email: Swift.String, password: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func login(firebaseToken: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func login(ticketMasterAccountId: Swift.String, customerId: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func deleteAccount(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func initialize(apiKey: Swift.String, sdkMode: Swift.String, subDomain: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func startUserSession(firstName: Swift.String?, lastName: Swift.String?, email: Swift.String, dob: Foundation.Date?, phoneNumber: Swift.String?, callback: igi_sdk.IGIManagerCallback?)
+  #endif
   final public func getPrivacyStatus() -> igi_sdk.IGIPrivacyStatus
   final public func setPrivacyStatus(_ privacyStatus: igi_sdk.IGIPrivacyStatus)
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getCompanySettings(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserProfile(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserCreditBalance(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserLoyaltyPoints(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getLeaderboard(callback: igi_sdk.IGIManagerCallback?)
-  @objc final public class func shouldHandleRemodeMessage(_ userInfo: [Swift.AnyHashable : Any]?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public class func shouldHandleRemoteMessage(_ userInfo: [Swift.AnyHashable : Any]?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @available(*, deprecated, renamed: "shouldHandleRemoteMessage(_:)")
+  final public class func shouldHandleRemodeMessage(_ userInfo: [Swift.AnyHashable : Any]?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func handleRemoteMessage(_ userInfo: [Swift.AnyHashable : Any]?) -> Swift.Bool
+  #endif
   @objc final public func handleDeeplinkURL(_ deeplink: Swift.String) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateUserProfile(photoURL: Swift.String?, firstname: Swift.String?, lastname: Swift.String?, dob: Foundation.Date?, phoneNumber: Swift.String?, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getStripeSellerStatus(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func stripeSellerOnboarding(firstName: Swift.String, lastName: Swift.String, streetAddress: Swift.String, city: Swift.String, state: Swift.String, postalCode: Swift.String, country: Swift.String, dateOfBirth: Swift.String, phoneNumber: Swift.String, ssn: Swift.String, routingNumber: Swift.String, accountNumber: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllEvents(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getBids(forEventItemId itemId: Foundation.NSNumber, limit: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getEventFilters(forEventId eventId: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getPointsBasedItems(pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getLiveGiveaways(pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getWonGiveaways(pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func eventsScreen() -> UIKit.UINavigationController?
-  @objc final public class func applyNavigationBarTheme()
+  #endif
+  @objc @available(*, deprecated, message: "No-op since 4.2.1. The SDK styles its own navigation bars and no longer changes UINavigationBar.appearance(); remove the call.")
+  final public class func applyNavigationBarTheme()
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func mainStoryboard() -> UIKit.UINavigationController?
+  #endif
   final public func mainView() -> igi_sdk.IGIMainTabView
   @objc final public func logOut()
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func requestPasswordReset(email: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
   @objc final public func getDevicePhysicalAddress() -> Swift.String
   @objc final public func host() -> Swift.String
   @objc final public func baseURL() -> Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func addStripeCard(withAccessToken accessToken: Swift.String, stripeToken: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func setDefaultStripeCard(withAccessToken accessToken: Swift.String, stripeToken: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func enablePushNotifications(enabled: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func enableEmailNotifications(enabled: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMarketplaceItems(pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getDigitalCollectibles(pageNumber pageNo: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getRecentTransactions(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getTransactionHistory(itemId: Swift.String?, digitalItemId: Swift.String?, skuId: Swift.String?, limit: Swift.Int64, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func offerItemForTrade(eventItemId: Swift.String, itemType: Swift.String, skuId: Swift.String, offeredPrice: Swift.String, startAt: Foundation.Date?, closesAt: Foundation.Date, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyDigitalItems(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func isOwnerOfDigitalAsset(skuId: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func quantumLedgerExplorerUrl(transactionId: Swift.String) -> Foundation.URL?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getQuestItems(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func claimUtility(eventItemId: Swift.String, skuId: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAccountHistory(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getUserOffers(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func reportIssue(source: Swift.String, sourceId: Foundation.NSNumber, issueType: Swift.String, description: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func shipMysteryBox(requestId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func revealMysteryBox(requestId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func buyBackMysteryBox(requestId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getLoyaltyConfig(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func redeemNftPoints(requestId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAds(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getInterstitialAdvertisement() -> igi_sdk.IGIAdvertisement?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getNonInterstitialAdvertisements() -> [igi_sdk.IGIAdvertisement]?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAdvertisement() -> igi_sdk.IGIAdvertisement?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func verifyAuthenticity(code: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func createEphemeralKey(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func createStripeSetupIntent(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func stripeEmbeddedSellerOnboardingURL(returnUrl: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
   @objc final public func trackPurchase(transactionId: Swift.String, buyItem: igi_sdk.IGIBuyItem)
   @objc final public func trackBid(transactionId: Swift.String, item: igi_sdk.IGIItem)
   @objc final public func trackPromotion(transactionId: Swift.String, raffleItem: igi_sdk.IGIRaffleItem)
@@ -1298,38 +1760,103 @@ public let IGI_KEY_TEXT_FONT: Swift.String
   @objc final public func trackViewMysteryBoxComponents(itemId: Swift.String)
   @objc final public func trackAdEvent(eventName: Swift.String, ad: igi_sdk.IGIAdvertisement)
   @objc final public func trackEvent(_ eventName: Swift.String)
+  @objc final public func trackEvent(_ eventName: Swift.String, attributes: [Swift.String : Any])
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getItems(for event: igi_sdk.IGIEvent, itemType: Swift.String?, auctionType: Swift.String?, category: Swift.String?, player: Swift.String?, team: Swift.String?, sorting: Swift.String?, onSite: Swift.String?, pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getPartnerItems(origin: Swift.String?, itemType: Swift.String?, auctionType: Swift.String?, sorting: Swift.String?, pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func globalSearchItems(searchText: Swift.String, seeMore: Swift.Bool, pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateUserShipmentAddress(_ address: igi_sdk.IGIAddress, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func joinAuction(eventItemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func leaveAuction(eventItemId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func bidOnItem(bidAmount: Swift.String, eventItemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func reservePriceBid(eventItemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func buyNowBidItem(eventItemId: Foundation.NSNumber, pickupFromVenue: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func maxBid(eventItemId: Foundation.NSNumber, maxBidAmount: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func raffleOnItem(quantity: Foundation.NSNumber, eventItemId: Foundation.NSNumber, offerId: Foundation.NSNumber?, referralCode: Swift.String?, pickupFromVenue: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func addItemToWishList(accessToken: Swift.String, eventItemId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func deleteItemFromWishList(accessToken: Swift.String, eventItemId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func buyItem(itemId: Foundation.NSNumber, sizeOption: Swift.String?, pickupFromVenue: Swift.Bool, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func claimDiscount(itemId: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getItem(forId itemId: Foundation.NSNumber, itemType: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMysteryItemComponent(itemId: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllMyItems(pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyWishListItems(pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyItem(filter: Swift.String, pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyBidItems(pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyRaffleItems(pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMySales(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyAuctionItems(pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getMyBuyItems(pageNumber: Swift.Int, perPage: Swift.Int, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAllMyBids(callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func redeemRequestItem(id: Foundation.NSNumber, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func reclaimEventItem(eventItemId: Swift.String, stripeToken: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func updateWatchCount(itemId: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getCityAndState(postalCode: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func getAddressSuggestions(text: Swift.String, callback: igi_sdk.IGIManagerCallback?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @objc final public func currentUserShippingAddress() -> igi_sdk.IGIAddress?
+  #endif
   @objc final public func userIsCurrentUser(_ user: igi_sdk.IGIUser) -> Swift.Bool
 }
 extension igi_sdk.IGIAsyncImage : Swift.Sendable {}
@@ -1342,6 +1869,7 @@ extension igi_sdk.IGIAuctionType : Swift.RawRepresentable {}
 extension igi_sdk.IGIDiscountType : Swift.Equatable {}
 extension igi_sdk.IGIDiscountType : Swift.Hashable {}
 extension igi_sdk.IGIDiscountType : Swift.RawRepresentable {}
+@_spi(IGITesting) extension igi_sdk.IGICardSheetCloseAction : Swift.Hashable {}
 extension igi_sdk.IGIAuthView : Swift.Sendable {}
 extension igi_sdk.IGIAuthView.InitialAuthMode : Swift.Equatable {}
 extension igi_sdk.IGIAuthView.InitialAuthMode : Swift.Hashable {}
@@ -1352,6 +1880,10 @@ extension igi_sdk.IGIItemDetailView : Swift.Sendable {}
 extension igi_sdk.IGIItemsExploreView : Swift.Sendable {}
 extension igi_sdk.IGIMainTabView : Swift.Sendable {}
 extension igi_sdk.IGIMoreView : Swift.Sendable {}
+extension igi_sdk.IGIPaymentHoldSource : Swift.Equatable {}
+extension igi_sdk.IGIPaymentHoldSource : Swift.Hashable {}
+extension igi_sdk.IGIPaymentHoldSource : Swift.RawRepresentable {}
+extension igi_sdk.IGIPaymentHoldSheet : Swift.Sendable {}
 extension igi_sdk.IGISettingsView : Swift.Sendable {}
 extension igi_sdk.IGISVProgressHUDMaskType : Swift.Equatable {}
 extension igi_sdk.IGISVProgressHUDMaskType : Swift.Hashable {}

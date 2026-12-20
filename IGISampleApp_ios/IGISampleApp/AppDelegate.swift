@@ -74,7 +74,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse) async {
         let userInfo = response.notification.request.content.userInfo
-        if IGIManager.shouldHandleRemodeMessage(userInfo) {
+        if IGIManager.shouldHandleRemoteMessage(userInfo) {
             IGIManager.shared().handleRemoteMessage(userInfo)
         }
     }

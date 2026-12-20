@@ -30,14 +30,14 @@ In Xcode: **File → Add Package Dependencies…**, paste:
 https://github.com/Metabilia-io/igi_sdk_ios.git
 ```
 
-Select **Up to Next Major Version** from `4.1.1`, then add the
+Select **Up to Next Major Version** from `4.2.1`, then add the
 `igi_sdk` library to your app target.
 
 Or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.1.1"),
+    .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.1"),
 ],
 targets: [
     .target(
@@ -287,6 +287,43 @@ IGIManager.shared().themeDictionary = [
 All SDK SwiftUI views read from this dictionary; you don't need to
 subclass or override anything else.
 
+## What's new in 4.2.1
+
+Built with **Xcode 26.3** (Swift 6.2.4, iOS 26.2 SDK). Minimum iOS is still 17.0; Stripe 25.6.2 and PusherSwift 10.1.5 are unchanged.
+
+```diff
+- .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.1.1"),
++ .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.1"),
+```
+
+### Privacy manifest
+
+`igi_sdk.framework` now ships a `PrivacyInfo.xcprivacy` in both slices, so Xcode includes it in your app's privacy report. No tracking and no tracking domains. Required-reason API: `UserDefaults` (`CA92.1`). Collected data (all linked to the user, not used for tracking, App Functionality only): name, email, phone number, physical address, payment info (Stripe tokens), purchase history, user ID, device ID (push token), search history, and date of birth. Seller payout onboarding uses Stripe's hosted page, so bank and identity details go to Stripe, not the SDK.
+
+Stripe 25.6.2 ships its own privacy manifests. PusherSwift 10.1.5, NWWebSocket and TweetNacl don't ship one; none of them is on Apple's list of SDKs that require a manifest.
+
+### Navigation bars are scoped to SDK screens (behaviour change)
+
+The SDK no longer changes the app-wide `UINavigationBar.appearance()`. It styles only its own navigation stacks (the five tabs, pushed screens, its sheets, and controllers it presents for deep links and push taps). Your own screens keep their bar, or Apple's default (Liquid Glass on iOS 26), before and after the SDK is shown. SDK bars look as before: opaque, in `IGI_KEY_PRIMARY_COLOR`, with the title and bar buttons in `IGI_KEY_TEXT_COLOR`.
+
+- `IGIManager.applyNavigationBarTheme()` is deprecated and now does nothing. Remove the call; if you relied on it to style your own bars, set your own appearance.
+- If you embed an individual SDK view inside your own `NavigationStack`, it uses your bar. Present `IGIManager.shared().mainView()` for the branded SDK experience.
+- **Status bar:** on SDK screens the clock and battery follow `IGI_KEY_PRIMARY_COLOR`: light over a dark bar, dark over a light one. This needs view-controller-based status bar appearance, the iOS default. If your app sets `UIViewControllerBasedStatusBarAppearance` to `NO`, it picks one style for the whole app: keep `IGI_KEY_PRIMARY_COLOR` dark enough for white status-bar text, or use dark text with a light primary colour and a dark `IGI_KEY_TEXT_COLOR`.
+
+### Other changes since 4.1.1
+
+- **Payment holds:** buy, bid, raffle, discount and resale actions show an "update your card" sheet when the account is on a payment hold. `IGIUser` decodes `payment_hold`, `payment_hold_reason` and `payment_hold_company_id`.
+- **Saved cards:** the card sheet preselects the backend's default card, and buyers can remove their last saved card again.
+- **Store-credit notice** on confirmations for items that can't be paid with store credit.
+- **Push tokens:** blank or placeholder FCM tokens (under 100 characters) are no longer uploaded.
+- **Address form:** autocorrect is off on the State field.
+- **Email check:** sign-in, sign-up and forgot-password accept an email only if the whole field is one address, as on Android.
+- **`IGIManager.shouldHandleRemoteMessage(_:)`** replaces the misspelled `shouldHandleRemodeMessage(_:)`, which still works but is deprecated.
+- **Dark mode** colour fixes on the payment-hold and Settings screens.
+- **Confirm buttons** in the bid, buy and other item sheets are solid again on iOS 26; they looked greyed out over the new glass sheets.
+- **Push-opened items** close with an X icon instead of a "Dismiss" text button.
+- **Light team colours:** Collections tiles, the empty-collections message and Search's "See More Results" switch to standard dark text when `IGI_KEY_PRIMARY_COLOR` is too light to read on the screen background (and in dark mode when it's too dark).
+
 ## What's new in 4.1.1
 
 `4.1.1` is a small UX + partner-integration patch. No public API changes; drop-in replacement for `4.1.0`.
@@ -347,7 +384,7 @@ If the warnings are noisy or you have `-warnings-as-errors`, the one-line workar
 
 This tells the Swift 6 compiler "I'm using a legacy module; soften strict-concurrency diagnostics on imports from it." Standard Swift 6 escape hatch designed exactly for this case.
 
-A future SDK release (likely `4.2.0` or `5.0.0`) will adopt Swift 6 language mode end-to-end, at which point `@preconcurrency import igi_sdk` can be removed.
+A future SDK release will adopt Swift 6 language mode end-to-end, at which point `@preconcurrency import igi_sdk` can be removed.
 
 ## Migrating from 3.x to 4.x
 
