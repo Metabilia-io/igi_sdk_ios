@@ -310,6 +310,14 @@ The SDK no longer changes the app-wide `UINavigationBar.appearance()`. It styles
 - If you embed an individual SDK view inside your own `NavigationStack`, it uses your bar. Present `IGIManager.shared().mainView()` for the branded SDK experience.
 - **Status bar:** on SDK screens the clock and battery follow `IGI_KEY_PRIMARY_COLOR`: light over a dark bar, dark over a light one. This needs view-controller-based status bar appearance, the iOS default. If your app sets `UIViewControllerBasedStatusBarAppearance` to `NO`, it picks one style for the whole app: keep `IGI_KEY_PRIMARY_COLOR` dark enough for white status-bar text, or use dark text with a light primary colour and a dark `IGI_KEY_TEXT_COLOR`.
 
+### Address autocomplete works again
+
+The shipping-address form's suggestions came from HERE, called directly from the SDK, and that service is no longer available, so earlier versions show no suggestions. 4.2.1 asks the Metabilia backend instead, which uses Google. Nothing to set up on your side: no API key, no Info.plist entry, no new dependency.
+
+- Suggestions appear after a short pause in typing (300 ms), once Address Line 1 has 4 or more characters. Picking one fills the street, city, state, zip and country.
+- Only signed-in users get suggestions; the request carries their session like every other SDK call.
+- If a suggestion can't be loaded, the form keeps what the user typed and they can finish it by hand. A failed call never blocks saving.
+
 ### Other changes since 4.1.1
 
 - **Payment holds:** buy, bid, raffle, discount and resale actions show an "update your card" sheet when the account is on a payment hold. `IGIUser` decodes `payment_hold`, `payment_hold_reason` and `payment_hold_company_id`.
