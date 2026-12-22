@@ -30,14 +30,14 @@ In Xcode: **File → Add Package Dependencies…**, paste:
 https://github.com/Metabilia-io/igi_sdk_ios.git
 ```
 
-Select **Up to Next Major Version** from `4.2.1`, then add the
+Select **Up to Next Major Version** from `4.2.2`, then add the
 `igi_sdk` library to your app target.
 
 Or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.1"),
+    .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.2"),
 ],
 targets: [
     .target(
@@ -287,9 +287,23 @@ IGIManager.shared().themeDictionary = [
 All SDK SwiftUI views read from this dictionary; you don't need to
 subclass or override anything else.
 
+## What's new in 4.2.2
+
+A bug-fix release. **Use this instead of `4.2.1`, which doesn't compile in Xcode 26.3.** No API or setup changes.
+
+Built with **Xcode 26.3** (Swift 6.2.4, iOS 26.2 SDK). Minimum iOS is still 17.0.
+
+```diff
+- .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.1"),
++ .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.2"),
+```
+
+- **Builds in Xcode 26.3 again.** The `4.2.1` framework was built with Xcode 27.3 by mistake, so Xcode 26.3 couldn't read its module interface.
+- **Account History** shows a new purchase the next time the user opens it. Before, it kept the old list until the user pulled to refresh.
+
 ## What's new in 4.2.1
 
-Built with **Xcode 26.3** (Swift 6.2.4, iOS 26.2 SDK). Minimum iOS is still 17.0; Stripe 25.6.2 and PusherSwift 10.1.5 are unchanged.
+Built with Xcode 27.3 by mistake, so it doesn't compile in Xcode 26.3; use `4.2.2`. Minimum iOS is still 17.0; Stripe 25.6.2 and PusherSwift 10.1.5 are unchanged.
 
 ```diff
 - .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.1.1"),

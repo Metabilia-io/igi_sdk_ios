@@ -6,39 +6,39 @@
 	<dict>
 		<key>Assets.car</key>
 		<data>
-		vjLXVNL66Qk5R3t9LNuvsLsv+oA=
+		6hVkfJ2MLhbFTqrikJNkrxhYwjY=
 		</data>
 		<key>Headers/igi_sdk-Swift.h</key>
 		<data>
-		cdEBYH7pgunFA2MFqXO+wl4a3/I=
+		ZnNQQwMK4JddageXB/bXLZ4GCAg=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		oA9++4Zu9yf0kysFYDAqu/YSlxU=
+		JE29K/totMqQpTa0c+GaZhKBrWk=
 		</data>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		3RIE9bSr/71M+1ZuU2sRlvVxVgk=
+		uJP3zVcw6QOeLB2f5QChkTb+tVM=
 		</data>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		lU0Nyx0GYu/yAWIe08BeLTA7YfI=
+		kzU9IwKk0AJ7BXFntydSYHW612o=
 		</data>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		RHgOlTW1eTSvFFRPAvmXdHGwIPo=
+		esoAqLglWQ83itIGKc5Kd0fUzy4=
 		</data>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		LAu7fnpyVFBJjZxPAj/JWLQDWcg=
+		oNjYluijTP3U7t484MyNGQzI4Og=
 		</data>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		/EX7tMYArcwqc07AAn4eMpcW1P4=
+		eXx3sCKGNe0akUeul2IowmushwE=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
-		B7k0AseyavC94hDCmSo3pLHlViA=
+		LVQsLh0hB9ME9RKjfdW860/mVrE=
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
@@ -51,56 +51,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Pll/bj61WgfMTS4FbNl9owwr3bPylbbwWa+QSmHq2XY=
+			PMNvJ7H5dteJCTfuAD8ycQVPoYDHPv0Imhn5vnx6sbI=
 			</data>
 		</dict>
 		<key>Headers/igi_sdk-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			NtZyZXFKDZ6gry9mBXeAUdHdZVJ723pK+9740LYVV4w=
+			EurqzdslB+XO/MP7ZHVSw3CVDXqeIZkFufWJ1egdXrg=
 			</data>
 		</dict>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			F8bX8PdlFsKP+bmWNfHI8lc4kLlTkptYUOEnJcERVTI=
+			xBAUziMWaK5vV3fuQUZcdISI4OXDAaWVS7xo20/x5DY=
 			</data>
 		</dict>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Chfp/qFMQomU6stTlTUqqerDgNLJu8Edfid9hJ2Xqzk=
+			bu1U1O33AjpTpZkk3T6TgOta3NiYZvMKVbQAmrqMn8w=
 			</data>
 		</dict>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			M8rqyy8ACfAXyEiMR678galQDBLTC8kRS3JGsSHHbg4=
+			2dP+hvAmjmJkPIHHR/ZNEWxzh9LUlEOSaAQDyc6J6Cg=
 			</data>
 		</dict>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hPPNLndYavD+v5c0tS3GaDNTtj1khMz4h3T2cR12zbk=
+			eN5besPi75mnl26A+KkLvUSV2WQtnsfNhuNoUzYzGlw=
 			</data>
 		</dict>
 		<key>Modules/igi_sdk.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QAgkezz/67OooHOB81lyemH5NN15yCSkzaZWDoJjmq0=
+			sTxZfkcE+S25YDHUY97yB2oY7gRG+ps8XA2EwkSTIo8=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QbI3PRcTleZwjayxhrP5DVpsrBoF9wYfEq3CJwg00AI=
+			chdK5gFRSetnM8+av+KDTzrhR3tvCgOEVetgk+fCe0I=
 			</data>
 		</dict>
 		<key>PrivacyInfo.xcprivacy</key>
