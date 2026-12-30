@@ -30,14 +30,14 @@ In Xcode: **File → Add Package Dependencies…**, paste:
 https://github.com/Metabilia-io/igi_sdk_ios.git
 ```
 
-Select **Up to Next Major Version** from `4.2.2`, then add the
+Select **Up to Next Major Version** from `4.3.0`, then add the
 `igi_sdk` library to your app target.
 
 Or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.2"),
+    .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.3.0"),
 ],
 targets: [
     .target(
@@ -286,6 +286,36 @@ IGIManager.shared().themeDictionary = [
 
 All SDK SwiftUI views read from this dictionary; you don't need to
 subclass or override anything else.
+
+## What's new in 4.3.0
+
+Mystery boxes get a scratch-off reveal, bids get vibrations, and the receipt is tidier. No API or setup changes: no new permission, Info.plist entry or dependency.
+
+Built with **Xcode 26.3** (Swift 6.2.4, iOS 26.2 SDK). Minimum iOS is still 17.0; Stripe 25.6.2 and PusherSwift 10.1.5 are unchanged.
+
+```diff
+- .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.2.2"),
++ .package(url: "https://github.com/Metabilia-io/igi_sdk_ios.git", from: "4.3.0"),
+```
+
+### Instant mystery boxes
+
+- **Scratch-off reveal.** Buying an instant mystery box, or tapping "Reveal Mystery" on its receipt, opens a full-screen card the buyer scratches with a finger, with sound and vibration. There is a mute button, and "Reveal now" for anyone who would rather not scratch.
+- **Golden Ticket.** If the box won one, the ticket is scratched next and both prizes are shown side by side.
+- **Shipping address.** Before a box ships, the buyer sees the address it is going to and can change it.
+- **Your app's audio.** The scratch sound leaves your audio session alone if your app has configured one.
+
+If your app has its own mystery box screens and calls `shipMysteryBox(requestId:callback:)`, nothing changes for you.
+
+### Bid vibrations
+
+One blip when the user's bid is accepted, two when they are outbid, three when they win. Outbid and won play only while that item's page is open.
+
+### Receipt
+
+- Shipping and payment details are in compact cards, SKU is one line, and Size is gone.
+- "Report Problem" stays at the bottom of the screen.
+- Credit and discount are listed only when they apply, and tracking only once there is a number.
 
 ## What's new in 4.2.2
 
@@ -591,7 +621,7 @@ Deployments`) before adding the 4.x dependency.
 A complete worked migration from a real 3.x integration is in
 [`IGISampleApp_ios/`](./IGISampleApp_ios/) — sample app shipped
 alongside the SDK in this repo, consuming `igi_sdk` via SwiftPM
-remote URL pinned at `4.1.0` (the same way partner hosts integrate).
+remote URL from `4.3.0` (the same way partner hosts integrate).
 Files modified — `AppDelegate.swift`, `ViewController.swift`,
 `AnalyticsManager.swift`, `IGISampleApp-Bridging-Header.h`, plus
 the `EXCLUDED_ARCHS` line in `project.pbxproj` — cover every

@@ -2,11 +2,16 @@
 // swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
 // swift-module-flags: -target arm64-apple-ios17.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name igi_sdk
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import AVFoundation
 import AVKit
 import Combine
+import CoreGraphics
+import CoreHaptics
 import CoreLocation
+import CoreText
 import DeveloperToolsSupport
 import Foundation
+import QuartzCore
 import SafariServices
 import Security
 import Swift
@@ -170,6 +175,23 @@ public let IGIEventPaymentHoldVerificationFailed: Swift.String
   public typealias Body = @_opaqueReturnTypeOf("$s7igi_sdk13IGIAsyncImageV4bodyQrvp", 0) __
 }
 
+@_spi(IGITesting) final public class IGIBidHaptics {
+  @_spi(IGITesting) public enum Moment {
+    @_spi(IGITesting) case placed, outbid, won
+    @_spi(IGITesting) public static func == (a: igi_sdk.IGIBidHaptics.Moment, b: igi_sdk.IGIBidHaptics.Moment) -> Swift.Bool
+    @_spi(IGITesting) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(IGITesting) public var hashValue: Swift.Int {
+      @_spi(IGITesting) get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) public init(vibrate: ((igi_sdk.IGIBidHaptics.Moment) -> Swift.Void)? = nil)
+  #endif
+  @_spi(IGITesting) final public func play(_ moment: igi_sdk.IGIBidHaptics.Moment)
+  @_spi(IGITesting) final public func bidSent()
+  @_spi(IGITesting) final public func bidAnswered(accepted: Swift.Bool)
+  @_spi(IGITesting) @objc deinit
+}
 @objc @_inheritsConvenienceInitializers @objcMembers final public class IGIDeepLinkHandler : ObjectiveC.NSObject {
   @objc override dynamic public init()
   @objc deinit
@@ -488,6 +510,17 @@ public enum IGIDiscountType : Swift.Int {
   @objc override public func timeLeftTitleString() -> Swift.String
   @objc override public func timeLeftAsString() -> Swift.String
   @objc public func isEndingSoon() -> Swift.Bool
+  @_spi(IGITesting) public enum Outcome {
+    @_spi(IGITesting) case won, lost, winnersUnknown
+    @_spi(IGITesting) public static func == (a: igi_sdk.IGIBidItem.Outcome, b: igi_sdk.IGIBidItem.Outcome) -> Swift.Bool
+    @_spi(IGITesting) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(IGITesting) public var hashValue: Swift.Int {
+      @_spi(IGITesting) get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) public func outcome(for userId: Swift.String) -> igi_sdk.IGIBidItem.Outcome?
+  #endif
   @objc public func isCurrentUserHighestBidder() -> Swift.Bool
   @objc public func isCurrentUserMaxBidder() -> Swift.Bool
   @objc public func type() -> Swift.String
@@ -1015,6 +1048,113 @@ extension igi_sdk.IGIPhoto {
   #endif
   @objc override dynamic public init()
   @objc deinit
+}
+@_spi(IGITesting) public struct IGIMysteryBoxContents {
+  @_spi(IGITesting) public let item: igi_sdk.IGIItem
+  @_spi(IGITesting) public let goldenTicket: igi_sdk.IGIMysteryComponent?
+}
+@_spi(IGITesting) @_Concurrency.MainActor final public class IGIMysteryBoxModel : Combine.ObservableObject {
+  @_spi(IGITesting) public enum Choice {
+    @_spi(IGITesting) case ship, redeem
+    @_spi(IGITesting) public static func == (a: igi_sdk.IGIMysteryBoxModel.Choice, b: igi_sdk.IGIMysteryBoxModel.Choice) -> Swift.Bool
+    @_spi(IGITesting) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(IGITesting) public var hashValue: Swift.Int {
+      @_spi(IGITesting) get
+    }
+  }
+  @_spi(IGITesting) public enum Address : Swift.Equatable {
+    @_spi(IGITesting) case loading, failed, missing
+    @_spi(IGITesting) case ready(name: Swift.String, line: Swift.String)
+    @_spi(IGITesting) public static func == (a: igi_sdk.IGIMysteryBoxModel.Address, b: igi_sdk.IGIMysteryBoxModel.Address) -> Swift.Bool
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($contents) @_Concurrency.MainActor final public var contents: igi_sdk.IGIMysteryBoxContents? {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $contents: Combine.Published<igi_sdk.IGIMysteryBoxContents?>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($loadError) @_Concurrency.MainActor final public var loadError: Swift.String? {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $loadError: Combine.Published<Swift.String?>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #endif
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($opened) @_Concurrency.MainActor final public var opened: Swift.Bool {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $opened: Combine.Published<Swift.Bool>.Publisher {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($finished) @_Concurrency.MainActor final public var finished: Swift.Bool {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $finished: Combine.Published<Swift.Bool>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($choice) @_Concurrency.MainActor final public var choice: igi_sdk.IGIMysteryBoxModel.Choice? {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $choice: Combine.Published<igi_sdk.IGIMysteryBoxModel.Choice?>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #endif
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($address) @_Concurrency.MainActor final public var address: igi_sdk.IGIMysteryBoxModel.Address {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $address: Combine.Published<igi_sdk.IGIMysteryBoxModel.Address>.Publisher {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($busy) @_Concurrency.MainActor final public var busy: Swift.Bool {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $busy: Combine.Published<Swift.Bool>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($actionError) @_Concurrency.MainActor final public var actionError: Swift.String? {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $actionError: Combine.Published<Swift.String?>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @Combine.Published @_projectedValueProperty($completed) @_Concurrency.MainActor final public var completed: igi_sdk.IGIMysteryBoxModel.Choice? {
+    @_spi(IGITesting) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @_Concurrency.MainActor final public var $completed: Combine.Published<igi_sdk.IGIMysteryBoxModel.Choice?>.Publisher {
+    @_spi(IGITesting) get
+  }
+  #endif
+  @_spi(IGITesting) @_Concurrency.MainActor public init(requestId: Foundation.NSNumber, sku: Swift.String)
+  @_spi(IGITesting) @_Concurrency.MainActor final public var canConfirm: Swift.Bool {
+    @_spi(IGITesting) get
+  }
+  @_spi(IGITesting) @_Concurrency.MainActor final public func load()
+  @_spi(IGITesting) @_Concurrency.MainActor final public func started()
+  @_spi(IGITesting) @_Concurrency.MainActor final public func allScratched()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(IGITesting) @_Concurrency.MainActor final public func choose(_ next: igi_sdk.IGIMysteryBoxModel.Choice?)
+  #endif
+  @_spi(IGITesting) @_Concurrency.MainActor final public func loadAddress()
+  @_spi(IGITesting) @_Concurrency.MainActor final public func confirm()
+  @_spi(IGITesting) public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @_spi(IGITesting) @objc deinit
 }
 @_Concurrency.MainActor @preconcurrency public struct IGIAuthView : SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public var onSuccess: (() -> Swift.Void)?
@@ -1962,6 +2102,8 @@ public let IGI_KEY_TEXT_FONT: Swift.String
   @objc final public func userIsCurrentUser(_ user: igi_sdk.IGIUser) -> Swift.Bool
 }
 extension igi_sdk.IGIAsyncImage : Swift.Sendable {}
+@_spi(IGITesting) extension igi_sdk.IGIBidHaptics.Moment : Swift.Equatable {}
+@_spi(IGITesting) extension igi_sdk.IGIBidHaptics.Moment : Swift.Hashable {}
 extension igi_sdk.IGIFlashAuctionType : Swift.Equatable {}
 extension igi_sdk.IGIFlashAuctionType : Swift.Hashable {}
 extension igi_sdk.IGIFlashAuctionType : Swift.RawRepresentable {}
@@ -1971,7 +2113,12 @@ extension igi_sdk.IGIAuctionType : Swift.RawRepresentable {}
 extension igi_sdk.IGIDiscountType : Swift.Equatable {}
 extension igi_sdk.IGIDiscountType : Swift.Hashable {}
 extension igi_sdk.IGIDiscountType : Swift.RawRepresentable {}
+@_spi(IGITesting) extension igi_sdk.IGIBidItem.Outcome : Swift.Equatable {}
+@_spi(IGITesting) extension igi_sdk.IGIBidItem.Outcome : Swift.Hashable {}
 @_spi(IGITesting) extension igi_sdk.IGICardSheetCloseAction : Swift.Hashable {}
+@_spi(IGITesting) extension igi_sdk.IGIMysteryBoxModel : Swift.Sendable {}
+@_spi(IGITesting) extension igi_sdk.IGIMysteryBoxModel.Choice : Swift.Equatable {}
+@_spi(IGITesting) extension igi_sdk.IGIMysteryBoxModel.Choice : Swift.Hashable {}
 extension igi_sdk.IGIAuthView : Swift.Sendable {}
 extension igi_sdk.IGIAuthView.InitialAuthMode : Swift.Equatable {}
 extension igi_sdk.IGIAuthView.InitialAuthMode : Swift.Hashable {}
